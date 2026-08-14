@@ -1,0 +1,30 @@
+name: Reusable Build and Test
+
+on:
+  workflow_call:
+    # Define inputs that the caller must pass
+    inputs:
+      node-version:
+        required: false
+        type: string
+        description: 'The version of Node.js to use'
+      environment:
+        required: false
+        type: string
+        default: 'production'
+        description: 'The deployment environment'
+    
+jobs:
+  build:
+    name: Build and Test (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: test2 call
+        uses: null-hyd-gha-demo/actions/test2.yaml@main
+
+      - name: Display Environment
+        run: echo "done"
