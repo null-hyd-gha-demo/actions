@@ -1,0 +1,25 @@
+name: test2
+
+on:
+  workflow_call:
+    # Define inputs that the caller must pass
+    inputs:
+      node-version:
+        required: false
+        type: string
+        description: 'The version of Node.js to use'
+      environment:
+        required: false
+        type: string
+        default: 'production'
+        description: 'The deployment environment'
+
+
+jobs:
+  build:
+    name: test2
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: test2
+        run: echo "test2"
